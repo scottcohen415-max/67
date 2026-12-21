@@ -1,335 +1,125 @@
-scotty tuff bro twust
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>scotty.website</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; background: #111318; color: #f4f4f5; margin: 0; padding: 36px 20px 80px; text-align: center; }
+    .container { max-width: 1060px; margin: 0 auto; }
+    h1 { font-size: 30px; font-weight: 800; margin: 0 0 24px; color: #fff; }
+    .search-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    input { width: 100%; max-width: 340px; padding: 12px 16px; font-size: 15px; border-radius: 10px; border: 1px solid #272a34; background: #1b1e26; color: #fff; outline: none; }
+    input:focus { border-color: #3b82f6; }
+    button.ctrl { padding: 12px 18px; font-size: 14px; font-weight: 600; border: none; border-radius: 10px; cursor: pointer; color: #fff; }
+    .btn-search { background: #3b82f6; }
+    .btn-random, .btn-more { background: #272a34; border: 1px solid #383c4a; }
+    .btn-stop { background: #ef4444; }
+    .btn-more { padding: 14px 32px; margin-top: 12px; font-size: 15px; }
+    .section-title { text-align: left; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #9ca3af; margin: 0 0 14px; }
+    .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .sound-btn { background: #1b1e26; color: #f4f4f5; border: 1px solid #2a2e39; border-radius: 12px; padding: 20px 14px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 84px; word-break: break-word; }
+    .sound-btn:hover { background: #242834; border-color: #3b82f6; }
+    .sound-btn.playing { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>scotty.website</h1>
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Search 1,200+ sounds..." onkeydown="if(event.key==='Enter') startSearch()" />
+      <button class="ctrl btn-search" onclick="startSearch()">Search</button>
+      <button class="ctrl btn-random" onclick="showInstant40()">Random</button>
+      <button class="ctrl btn-stop" onclick="stopAll()">Stop All</button>
+    </div>
+    <div id="popularSection" style="display: none;">
+      <div class="section-title">Most Used</div>
+      <div class="board" id="popularBoard"></div>
+    </div>
+    <div class="section-title" id="status">All Sounds</div>
+    <div class="board" id="board"></div>
+    <button class="ctrl btn-more" id="loadMoreBtn" onclick="loadNext40()">Load More</button>
+  </div>
+  <script>
+    const host = "https://www." + "myinstants.com", media = host + "/media/sounds/";
+    const rawList = "Vine Boom|vine-boom,Bruh|movie_1,MLG Airhorn|mlg-airhorn,Metal Pipe|metal-pipe-clang,Among Us Role|among-us-role-reveal-sound,Windows XP Error|erro,Taco Bell Bong|taco-bell-bong-sfx,Fart Reverb|fart-with-reverb,SpongeBob Fail|spongebob-fail,Sad Violin|tf_nemesis,GTA Wasted|gta-v-wasted-sound-effect,Anime Wow|anime-wow-sound-effect,Discord Ping|discord-notification,Discord Call|discord-call-sound,Discord Leave|discord-leave,Roblox Oof|roblox-death-sound_1,Minecraft Villager|minecraft-villager-sound-effect,Minecraft Cave|minecraft-cave-sound,Mario Jump|maro-jump-sound-effect_1,Mario Coin|mario-coin-sound,FBI Open Up|fbi-open-up-sfx,Emotional Damage|emotional-damage-meme,What The Dog Doin|what-the-dog-doin,Dun Dun Duuun|dun-dun-duuun,Cricket Chirp|crickets,Ba Dum Tss|ba-dum-tss,Law & Order|law-and-order-dun-dun,Bonk|bonk_7zUFQGJ,Nani|nani_mkDQG32,Siuuu|cr7-siuuu,Goofy Laugh|goofy-ahh-laugh,Huh Cat|huh-cat,Rizz Sound|rizz-sound-effect,Cartoon Slip|cartoon-slip,Cartoon Boing|boing_lmKE6sL,Explosion|explosion-meme_dTCfAHs,Tactical Nuke|tactical-nuke-incoming,No God Please No|no-god-please-no-noooooooooo,John Cena|and-his-name-is-john-cena-1,Rick Roll|rick-roll";
+    const starter = rawList.split(",").map(s => { const [n, f] = s.split("|"); return { name: n, url: media + f + ".mp3" }; });
+    let audios = [], page = 1, query = "", randomMode = true, loading = false, seen = new Set();
 
-* { box-sizing: border-box; }
-body {
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-background-color: #111318;
-color: #f4f4f5;
-margin: 0;
-padding: 36px 20px 80px;
-text-align: center;
-}
-.container { max-width: 1060px; margin: 0 auto; }
-h1 {
-font-size: 30px;
-font-weight: 800;
-letter-spacing: -0.5px;
-margin: 0 0 24px;
-color: #ffffff;
-}
-.search-row {
-display: flex;
-justify-content: center;
-flex-wrap: wrap;
-gap: 10px;
-margin-bottom: 32px;
-}
-input[type="text"] {
-width: 100%;
-max-width: 340px;
-padding: 12px 16px;
-font-size: 15px;
-border-radius: 10px;
-border: 1px solid #272a34;
-background-color: #1b1e26;
-color: #ffffff;
-outline: none;
-}
-input[type="text"]:focus { border-color: #3b82f6; }
-button.ctrl {
-padding: 12px 18px;
-font-size: 14px;
-font-weight: 600;
-border: none;
-border-radius: 10px;
-cursor: pointer;
-color: #ffffff;
-transition: opacity 0.15s, transform 0.1s;
-}
-button.ctrl:hover { opacity: 0.9; }
-button.ctrl:active { transform: scale(0.97); }
-button.ctrl:disabled { opacity: 0.5; cursor: not-allowed; }
-.btn-search { background-color: #3b82f6; }
-.btn-random { background-color: #272a34; border: 1px solid #383c4a; }
-.btn-stop { background-color: #ef4444; }
-.btn-more {
-background-color: #272a34;
-border: 1px solid #383c4a;
-padding: 14px 32px;
-margin-top: 12px;
-font-size: 15px;
-}
-.section-title {
-text-align: left;
-font-size: 13px;
-font-weight: 700;
-text-transform: uppercase;
-letter-spacing: 0.06em;
-color: #9ca3af;
-margin: 0 0 14px;
-}
-.board {
-display: grid;
-grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-gap: 12px;
-margin-bottom: 24px;
-}
-.sound-btn {
-background-color: #1b1e26;
-color: #f4f4f5;
-border: 1px solid #2a2e39;
-border-radius: 12px;
-padding: 20px 14px;
-font-size: 14px;
-font-weight: 600;
-line-height: 1.35;
-cursor: pointer;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-min-height: 84px;
-transition: background-color 0.15s, border-color 0.15s, transform 0.08s;
-word-break: break-word;
-}
-.sound-btn:hover {
-background-color: #242834;
-border-color: #3b82f6;
-}
-.sound-btn:active, .sound-btn.playing {
-background-color: #3b82f6;
-border-color: #3b82f6;
-color: #ffffff;
-transform: scale(0.97);
-}
-
-
-
-
-scotty.website
-Search
-Random
-Stop All
-Most Used
-
-All Sounds
-Load More
-const siteHost = "https://www." + "myinstants.com";
-const mediaBase = siteHost + "/media/sounds/";
-const BATCH_SIZE = 40;
-let activeAudios = [];
-let currentPage = 1;
-let currentQuery = "";
-let isRandomMode = true;
-let isLoading = false;
-let soundQueue = [];
-let seenUrls = new Set();
-const starterSounds = [
-{ name: "Vine Boom", url: mediaBase + "vine-boom.mp3" },
-{ name: "Bruh", url: mediaBase + "movie_1.mp3" },
-{ name: "MLG Airhorn", url: mediaBase + "mlg-airhorn.mp3" },
-{ name: "Metal Pipe", url: mediaBase + "metal-pipe-clang.mp3" },
-{ name: "Among Us Role", url: mediaBase + "among-us-role-reveal-sound.mp3" },
-{ name: "Windows XP Error", url: mediaBase + "erro.mp3" },
-{ name: "Taco Bell Bong", url: mediaBase + "taco-bell-bong-sfx.mp3" },
-{ name: "Fart Reverb", url: mediaBase + "fart-with-reverb.mp3" },
-{ name: "SpongeBob Fail", url: mediaBase + "spongebob-fail.mp3" },
-{ name: "Sad Violin", url: mediaBase + "tf_nemesis.mp3" },
-{ name: "GTA Wasted", url: mediaBase + "gta-v-wasted-sound-effect.mp3" },
-{ name: "Anime Wow", url: mediaBase + "anime-wow-sound-effect.mp3" },
-{ name: "Discord Ping", url: mediaBase + "discord-notification.mp3" },
-{ name: "Discord Call", url: mediaBase + "discord-call-sound.mp3" },
-{ name: "Discord Leave", url: mediaBase + "discord-leave.mp3" },
-{ name: "Roblox Oof", url: mediaBase + "roblox-death-sound_1.mp3" },
-{ name: "Minecraft Villager", url: mediaBase + "minecraft-villager-sound-effect.mp3" },
-{ name: "Minecraft Cave", url: mediaBase + "minecraft-cave-sound.mp3" },
-{ name: "Mario Jump", url: mediaBase + "maro-jump-sound-effect_1.mp3" },
-{ name: "Mario Coin", url: mediaBase + "mario-coin-sound.mp3" },
-{ name: "FBI Open Up", url: mediaBase + "fbi-open-up-sfx.mp3" },
-{ name: "Emotional Damage", url: mediaBase + "emotional-damage-meme.mp3" },
-{ name: "What The Dog Doin", url: mediaBase + "what-the-dog-doin.mp3" },
-{ name: "Dun Dun Duuun", url: mediaBase + "dun-dun-duuun.mp3" },
-{ name: "Cricket Chirp", url: mediaBase + "crickets.mp3" },
-{ name: "Ba Dum Tss", url: mediaBase + "ba-dum-tss.mp3" },
-{ name: "Law & Order", url: mediaBase + "law-and-order-dun-dun.mp3" },
-{ name: "Bonk", url: mediaBase + "bonk_7zUFQGJ.mp3" },
-{ name: "Nani", url: mediaBase + "nani_mkDQG32.mp3" },
-{ name: "Siuuu", url: mediaBase + "cr7-siuuu.mp3" },
-{ name: "Goofy Laugh", url: mediaBase + "goofy-ahh-laugh.mp3" },
-{ name: "Huh Cat", url: mediaBase + "huh-cat.mp3" },
-{ name: "Rizz Sound", url: mediaBase + "rizz-sound-effect.mp3" },
-{ name: "Cartoon Slip", url: mediaBase + "cartoon-slip.mp3" },
-{ name: "Cartoon Boing", url: mediaBase + "boing_lmKE6sL.mp3" },
-{ name: "Explosion", url: mediaBase + "explosion-meme_dTCfAHs.mp3" },
-{ name: "Tactical Nuke", url: mediaBase + "tactical-nuke-incoming.mp3" },
-{ name: "No God Please No", url: mediaBase + "no-god-please-no-noooooooooo.mp3" },
-{ name: "John Cena", url: mediaBase + "and-his-name-is-john-cena-1.mp3" },
-{ name: "Rick Roll", url: mediaBase + "rick-roll.mp3" }
-];
-function getPlayStats() {
-return JSON.parse(localStorage.getItem("scotty_sound_stats") || "{}");
-}
-function recordPlay(sound) {
-const stats = getPlayStats();
-if (!stats[sound.url]) {
-stats[sound.url] = { name: sound.name, url: sound.url, count: 0 };
-}
-stats[sound.url].count += 1;
-localStorage.setItem("scotty_sound_stats", JSON.stringify(stats));
-renderPopular();
-}
-function playSound(sound, btnEl) {
-const audio = new Audio(sound.url);
-if (btnEl) {
-btnEl.classList.add("playing");
-audio.onended = () => btnEl.classList.remove("playing");
-audio.onerror = () => btnEl.classList.remove("playing");
-}
-audio.play();
-activeAudios.push(audio);
-recordPlay(sound);
-}
-function renderPopular() {
-const stats = Object.values(getPlayStats());
-const section = document.getElementById("popularSection");
-const popularBoard = document.getElementById("popularBoard");
-if (stats.length === 0) {
-section.style.display = "none";
-return;
-}
-stats.sort((a, b) => b.count - a.count);
-section.style.display = "block";
-popularBoard.innerHTML = "";
-stats.slice(0, 6).forEach((sound) => {
-const btn = document.createElement("button");
-btn.className = "sound-btn";
-btn.textContent = sound.name;
-btn.onclick = () => playSound(sound, btn);
-popularBoard.appendChild(btn);
-});
-}
-function appendButtons(list) {
-const board = document.getElementById("board");
-list.forEach((sound) => {
-const btn = document.createElement("button");
-btn.className = "sound-btn";
-btn.textContent = sound.name;
-btn.onclick = () => playSound(sound, btn);
-board.appendChild(btn);
-});
-}
-function showInstant40() {
-document.getElementById("searchInput").value = "";
-currentQuery = "";
-currentPage = 1;
-isRandomMode = true;
-soundQueue = [];
-seenUrls.clear();
-document.getElementById("board").innerHTML = "";
-const shuffled = [...starterSounds].sort(() => Math.random() - 0.5);
-shuffled.forEach((s) => seenUrls.add(s.url));
-appendButtons(shuffled);
-document.getElementById("status").textContent = "All Sounds";
-const moreBtn = document.getElementById("loadMoreBtn");
-moreBtn.style.display = "inline-block";
-moreBtn.disabled = false;
-moreBtn.textContent = "Load More";
-}
-async function fetchRemotePage(pageNum) {
-const targetUrl = currentQuery
-? siteHost + "/en/search/?name=" + encodeURIComponent(currentQuery) + "&page=" + pageNum
-: siteHost + "/en/index/us/?page=" + pageNum;
-const proxies = [
-"allorigins.win" + encodeURIComponent(targetUrl),
-"corsproxy.io?" + encodeURIComponent(targetUrl),
-"codetabs.com" + encodeURIComponent(targetUrl)
-];
-let html = "";
-for (const proxy of proxies) {
-try {
-const controller = new AbortController();
-const timer = setTimeout(() => controller.abort(), 4000);
-const res = await fetch(proxy, { signal: controller.signal });
-clearTimeout(timer);
-if (!res.ok) continue;
-html = proxy.includes("allorigins") ? (await res.json()).contents || "" : await res.text();
-if (html.includes("instant")) break;
-} catch (e) {}
-}
-const fetched = [];
-if (!html) return fetched;
-const doc = new DOMParser().parseFromString(html, "text/html");
-doc.querySelectorAll(".instant").forEach((el) => {
-const btnEl = el.querySelector("button.small-button");
-const linkEl = el.querySelector("a.instant-link");
-if (!btnEl || !linkEl) return;
-const match = (btnEl.getAttribute("onclick") || "").match(/play('([^']+.mp3)'/);
-if (match) {
-const mp3Url = match[1].startsWith("http") ? match[1] : siteHost + match[1];
-if (!seenUrls.has(mp3Url)) {
-seenUrls.add(mp3Url);
-fetched.push({ name: linkEl.textContent.trim(), url: mp3Url });
-}
-}
-});
-return fetched;
-}
-async function loadNext40() {
-if (isLoading) return;
-isLoading = true;
-const moreBtn = document.getElementById("loadMoreBtn");
-const status = document.getElementById("status");
-moreBtn.disabled = true;
-moreBtn.textContent = "Loading...";
-if (currentQuery && seenUrls.size === 0) {
-const quickMatches = starterSounds.filter((s) =>
-s.name.toLowerCase().includes(currentQuery.toLowerCase())
-);
-quickMatches.forEach((s) => seenUrls.add(s.url));
-if (quickMatches.length > 0) {
-appendButtons(quickMatches);
-status.textContent = 'Results for "' + currentQuery + '"';
-}
-}
-const p1 = isRandomMode ? Math.floor(Math.random() * 250) + 1 : currentPage++;
-const p2 = isRandomMode ? Math.floor(Math.random() * 250) + 1 : currentPage++;
-const results = await Promise.all([fetchRemotePage(p1), fetchRemotePage(p2)]);
-let combined = results.flat();
-if (isRandomMode) combined = combined.sort(() => Math.random() - 0.5);
-soundQueue.push(...combined);
-const batch = soundQueue.splice(0, BATCH_SIZE);
-if (batch.length > 0) {
-appendButtons(batch);
-}
-status.textContent = currentQuery
-? (seenUrls.size > 0 ? 'Results for "' + currentQuery + '"' : 'No sounds found for "' + currentQuery + '"')
-: "All Sounds";
-moreBtn.disabled = false;
-moreBtn.textContent = "Load More";
-moreBtn.style.display = seenUrls.size < 1200 ? "inline-block" : "none";
-isLoading = false;
-}
-function startSearch() {
-currentQuery = document.getElementById("searchInput").value.trim();
-if (!currentQuery) {
-showInstant40();
-return;
-}
-currentPage = 1;
-isRandomMode = false;
-soundQueue = [];
-seenUrls.clear();
-document.getElementById("board").innerHTML = "";
-document.getElementById("status").textContent = 'Searching "' + currentQuery + '"...';
-loadNext40();
-}
-function stopAll() {
-activeAudios.forEach((a) => {
-a.pause();
-a.currentTime = 0;
-});
-activeAudios = [];
-document.querySelectorAll(".sound-btn.playing").forEach((b) => b.classList.remove("playing"));
-}
-renderPopular();
-showInstant40();
+    function playSound(s, btn) {
+      const a = new Audio(s.url);
+      if (btn) { btn.classList.add("playing"); a.onended = a.onerror = () => btn.classList.remove("playing"); }
+      a.play(); audios.push(a);
+      const st = JSON.parse(localStorage.getItem("scotty_stats") || "{}");
+      st[s.url] = { name: s.name, url: s.url, count: (st[s.url]?.count || 0) + 1 };
+      localStorage.setItem("scotty_stats", JSON.stringify(st));
+      renderPopular();
+    }
+    function renderPopular() {
+      const top = Object.values(JSON.parse(localStorage.getItem("scotty_stats") || "{}")).sort((a, b) => b.count - a.count).slice(0, 6);
+      document.getElementById("popularSection").style.display = top.length ? "block" : "none";
+      const pb = document.getElementById("popularBoard"); pb.innerHTML = "";
+      top.forEach(s => { const b = document.createElement("button"); b.className = "sound-btn"; b.textContent = s.name; b.onclick = () => playSound(s, b); pb.appendChild(b); });
+    }
+    function addBtns(list) {
+      const board = document.getElementById("board");
+      list.forEach(s => { const b = document.createElement("button"); b.className = "sound-btn"; b.textContent = s.name; b.onclick = () => playSound(s, b); board.appendChild(b); });
+    }
+    function showInstant40() {
+      document.getElementById("searchInput").value = ""; query = ""; page = 1; randomMode = true; seen.clear();
+      document.getElementById("board").innerHTML = "";
+      const list = [...starter].sort(() => Math.random() - 0.5);
+      list.forEach(s => seen.add(s.url)); addBtns(list);
+      document.getElementById("status").textContent = "All Sounds";
+      document.getElementById("loadMoreBtn").style.display = "inline-block";
+    }
+    async function fetchPage(p) {
+      const url = query ? `${host}/en/search/?name=${encodeURIComponent(query)}&page=${p}` : `${host}/en/index/us/?page=${p}`;
+      for (const px of [`https://allorigins.win{encodeURIComponent(url)}`, `https://corsproxy.io{encodeURIComponent(url)}`]) {
+        try {
+          const r = await fetch(px, { signal: AbortSignal.timeout(4000) });
+          if (!r.ok) continue;
+          const html = px.includes("allorigins") ? (await r.json()).contents : await r.text();
+          if (html && html.includes("instant")) {
+            const out = [];
+            new DOMParser().parseFromString(html, "text/html").querySelectorAll(".instant").forEach(el => {
+              const b = el.querySelector("button.small-button"), a = el.querySelector("a.instant-link"), oc = b?.outerHTML || "";
+              const i = oc.indexOf("/media/sounds/"), j = oc.indexOf(".mp3", i);
+              if (i !== -1 && j !== -1) {
+                const u = host + oc.slice(i, j + 4);
+                if (!seen.has(u)) { seen.add(u); out.push({ name: a.textContent.trim(), url: u }); }
+              }
+            });
+            return out;
+          }
+        } catch (e) {}
+      }
+      return [];
+    }
+    async function loadNext40() {
+      if (loading) return; loading = true;
+      const btn = document.getElementById("loadMoreBtn"); btn.disabled = true; btn.textContent = "Loading...";
+      if (query && !seen.size) {
+        const m = starter.filter(s => s.name.toLowerCase().includes(query.toLowerCase()));
+        m.forEach(s => seen.add(s.url)); addBtns(m);
+      }
+      const p1 = randomMode ? Math.floor(Math.random() * 250) + 1 : page++;
+      const p2 = randomMode ? Math.floor(Math.random() * 250) + 1 : page++;
+      const res = (await Promise.all([fetchPage(p1), fetchPage(p2)])).flat();
+      addBtns(randomMode ? res.sort(() => Math.random() - 0.5) : res);
+      document.getElementById("status").textContent = query ? (seen.size ? `Results for "${query}"` : `No sounds found for "${query}"`) : "All Sounds";
+      btn.disabled = false; btn.textContent = "Load More"; btn.style.display = seen.size < 1200 ? "inline-block" : "none";
+      loading = false;
+    }
+    function startSearch() {
+      query = document.getElementById("searchInput").value.trim();
+      if (!query) return showInstant40();
+      page = 1; randomMode = false; seen.clear(); document.getElementById("board").innerHTML = "";
+      document.getElementById("status").textContent = `Searching "${query}"...`; loadNext40();
+    }
+    function stopAll() { audios.forEach(a => { a.pause(); a.currentTime = 0; }); audios = []; document.querySelectorAll(".playing").forEach(b => b.classList.remove("playing")); }
+    renderPopular(); showInstant40();
+  </script>
+</body>
+</html>
