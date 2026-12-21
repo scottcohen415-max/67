@@ -6,124 +6,72 @@
   <title>scotty.website</title>
   <style>
     * { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; background: #111318; color: #f4f4f5; margin: 0; padding: 36px 20px 80px; text-align: center; }
-    .container { max-width: 1060px; margin: 0 auto; }
-    h1 { font-size: 30px; font-weight: 800; margin: 0 0 24px; color: #fff; }
-    .search-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
-    input { width: 100%; max-width: 340px; padding: 12px 16px; font-size: 15px; border-radius: 10px; border: 1px solid #272a34; background: #1b1e26; color: #fff; outline: none; }
-    input:focus { border-color: #3b82f6; }
-    button.ctrl { padding: 12px 18px; font-size: 14px; font-weight: 600; border: none; border-radius: 10px; cursor: pointer; color: #fff; }
-    .btn-search { background: #3b82f6; }
-    .btn-random, .btn-more { background: #272a34; border: 1px solid #383c4a; }
-    .btn-stop { background: #ef4444; }
-    .btn-more { padding: 14px 32px; margin-top: 12px; font-size: 15px; }
-    .section-title { text-align: left; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #9ca3af; margin: 0 0 14px; }
-    .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; margin-bottom: 24px; }
-    .sound-btn { background: #1b1e26; color: #f4f4f5; border: 1px solid #2a2e39; border-radius: 12px; padding: 20px 14px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 84px; word-break: break-word; }
-    .sound-btn:hover { background: #242834; border-color: #3b82f6; }
-    .sound-btn.playing { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+    body { font-family: Tahoma, Arial, sans-serif; background: #f3f4f6; color: #1f2937; margin: 0; padding-bottom: 60px; text-align: center; }
+    header { background: #1e293b; color: #fff; padding: 16px; margin-bottom: 22px; box-shadow: 0 3px 10px rgba(0,0,0,0.2); }
+    header h1 { margin: 0; font-size: 28px; font-weight: 900; cursor: pointer; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+    .bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    input[type="text"] { width: 100%; max-width: 320px; padding: 10px 14px; font-size: 15px; border-radius: 8px; border: 2px solid #cbd5e1; outline: none; }
+    .btn { padding: 10px 16px; font-size: 14px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,0.2); }
+    .btn:active { transform: translateY(2px); }
+    .b-blue { background: #2563eb; } .b-green { background: #16a34a; } .b-red { background: #dc2626; } .b-gray { background: #475569; }
+    .title { text-align: left; font-size: 14px; font-weight: 800; text-transform: uppercase; color: #475569; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; margin: 0 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px 12px; margin-bottom: 30px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; }
+    .pad, .bigpad { border-radius: 50%; border: 4px solid #e2e8f0; background: var(--c, #ef4444); box-shadow: 0 6px 0 var(--s, #991b1b), 0 8px 12px rgba(0,0,0,0.2); cursor: pointer; position: relative; }
+    .pad { width: 76px; height: 76px; margin-bottom: 10px; }
+    .bigpad { width: 140px; height: 140px; border-width: 6px; margin: 18px auto 22px; display: block; box-shadow: 0 10px 0 var(--s, #991b1b), 0 14px 20px rgba(0,0,0,0.25); }
+    .pad::after, .bigpad::after { content: ""; position: absolute; top: 13%; left: 20%; width: 30%; height: 15%; border-radius: 50%; background: rgba(255,255,255,0.35); transform: rotate(-25deg); }
+    .pad:active, .pad.on, .bigpad:active, .bigpad.on { transform: translateY(5px); box-shadow: 0 1px 0 var(--s, #991b1b); }
+    .lbl { font-size: 13px; font-weight: 700; color: #1d4ed8; cursor: pointer; line-height: 1.25; word-break: break-word; }
+    .lbl:hover { text-decoration: underline; }
+    #detail { display: none; background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 24px 18px; max-width: 480px; margin: 0 auto 28px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .fx { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin: 14px 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; font-weight: 700; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>scotty.website</h1>
-    <div class="search-row">
-      <input type="text" id="searchInput" placeholder="Search 1,200+ sounds..." onkeydown="if(event.key==='Enter') startSearch()" />
-      <button class="ctrl btn-search" onclick="startSearch()">Search</button>
-      <button class="ctrl btn-random" onclick="showInstant40()">Random</button>
-      <button class="ctrl btn-stop" onclick="stopAll()">Stop All</button>
+  <header><h1 onclick="closeDetail()">scotty.website</h1></header>
+  <div class="wrap">
+    <div class="bar">
+      <input type="text" id="q" placeholder="Search sounds..." onkeydown="if(event.key==='Enter') doSearch()" />
+      <button class="btn b-blue" onclick="doSearch()">Search</button>
+      <button class="btn b-green" onclick="loadInstant()">Random</button>
+      <button class="btn b-red" onclick="stopAll()">Stop All</button>
     </div>
-    <div id="popularSection" style="display: none;">
-      <div class="section-title">Most Used</div>
-      <div class="board" id="popularBoard"></div>
+    <div id="detail">
+      <button class="btn b-gray" onclick="closeDetail()">← Back</button>
+      <h2 id="dTitle" style="margin:14px 0 4px;"></h2>
+      <button class="bigpad" id="dPad"></button>
+      <div class="fx">
+        <div>Speed / Pitch: <span id="spdVal">1.0x</span> <input type="range" id="spd" min="0.5" max="2.0" step="0.1" value="1.0" oninput="spdVal.textContent=this.value+'x'" /></div>
+        <div><label><input type="checkbox" id="lp" /> Loop Sound</label></div>
+      </div>
+      <button class="btn b-blue" id="dDl">Download MP3</button> <button class="btn b-red" onclick="stopAll()">Stop</button>
     </div>
-    <div class="section-title" id="status">All Sounds</div>
-    <div class="board" id="board"></div>
-    <button class="ctrl btn-more" id="loadMoreBtn" onclick="loadNext40()">Load More</button>
+    <div id="main">
+      <div id="popBox" style="display:none;"><div class="title">Most Used</div><div class="grid" id="popGrid"></div></div>
+      <div class="title" id="st">All Sounds</div>
+      <div class="grid" id="grid"></div>
+      <button class="btn b-gray" id="moreBtn" onclick="loadMore()" style="padding:12px 26px;">Load More</button>
+    </div>
   </div>
   <script>
     const host = "https://www." + "myinstants.com", media = host + "/media/sounds/";
-    const rawList = "Vine Boom|vine-boom,Bruh|movie_1,MLG Airhorn|mlg-airhorn,Metal Pipe|metal-pipe-clang,Among Us Role|among-us-role-reveal-sound,Windows XP Error|erro,Taco Bell Bong|taco-bell-bong-sfx,Fart Reverb|fart-with-reverb,SpongeBob Fail|spongebob-fail,Sad Violin|tf_nemesis,GTA Wasted|gta-v-wasted-sound-effect,Anime Wow|anime-wow-sound-effect,Discord Ping|discord-notification,Discord Call|discord-call-sound,Discord Leave|discord-leave,Roblox Oof|roblox-death-sound_1,Minecraft Villager|minecraft-villager-sound-effect,Minecraft Cave|minecraft-cave-sound,Mario Jump|maro-jump-sound-effect_1,Mario Coin|mario-coin-sound,FBI Open Up|fbi-open-up-sfx,Emotional Damage|emotional-damage-meme,What The Dog Doin|what-the-dog-doin,Dun Dun Duuun|dun-dun-duuun,Cricket Chirp|crickets,Ba Dum Tss|ba-dum-tss,Law & Order|law-and-order-dun-dun,Bonk|bonk_7zUFQGJ,Nani|nani_mkDQG32,Siuuu|cr7-siuuu,Goofy Laugh|goofy-ahh-laugh,Huh Cat|huh-cat,Rizz Sound|rizz-sound-effect,Cartoon Slip|cartoon-slip,Cartoon Boing|boing_lmKE6sL,Explosion|explosion-meme_dTCfAHs,Tactical Nuke|tactical-nuke-incoming,No God Please No|no-god-please-no-noooooooooo,John Cena|and-his-name-is-john-cena-1,Rick Roll|rick-roll";
-    const starter = rawList.split(",").map(s => { const [n, f] = s.split("|"); return { name: n, url: media + f + ".mp3" }; });
-    let audios = [], page = 1, query = "", randomMode = true, loading = false, seen = new Set();
-
-    function playSound(s, btn) {
-      const a = new Audio(s.url);
-      if (btn) { btn.classList.add("playing"); a.onended = a.onerror = () => btn.classList.remove("playing"); }
-      a.play(); audios.push(a);
-      const st = JSON.parse(localStorage.getItem("scotty_stats") || "{}");
-      st[s.url] = { name: s.name, url: s.url, count: (st[s.url]?.count || 0) + 1 };
-      localStorage.setItem("scotty_stats", JSON.stringify(st));
-      renderPopular();
-    }
-    function renderPopular() {
-      const top = Object.values(JSON.parse(localStorage.getItem("scotty_stats") || "{}")).sort((a, b) => b.count - a.count).slice(0, 6);
-      document.getElementById("popularSection").style.display = top.length ? "block" : "none";
-      const pb = document.getElementById("popularBoard"); pb.innerHTML = "";
-      top.forEach(s => { const b = document.createElement("button"); b.className = "sound-btn"; b.textContent = s.name; b.onclick = () => playSound(s, b); pb.appendChild(b); });
-    }
-    function addBtns(list) {
-      const board = document.getElementById("board");
-      list.forEach(s => { const b = document.createElement("button"); b.className = "sound-btn"; b.textContent = s.name; b.onclick = () => playSound(s, b); board.appendChild(b); });
-    }
-    function showInstant40() {
-      document.getElementById("searchInput").value = ""; query = ""; page = 1; randomMode = true; seen.clear();
-      document.getElementById("board").innerHTML = "";
-      const list = [...starter].sort(() => Math.random() - 0.5);
-      list.forEach(s => seen.add(s.url)); addBtns(list);
-      document.getElementById("status").textContent = "All Sounds";
-      document.getElementById("loadMoreBtn").style.display = "inline-block";
-    }
-    async function fetchPage(p) {
-      const url = query ? `${host}/en/search/?name=${encodeURIComponent(query)}&page=${p}` : `${host}/en/index/us/?page=${p}`;
-      const proxies = [
-        "https://allorigins.win" + encodeURIComponent(url),
-        "https://corsproxy.io?" + encodeURIComponent(url)
-      ];
-      for (const px of proxies) {
-        try {
-          const r = await fetch(px, { signal: AbortSignal.timeout(4000) });
-          if (!r.ok) continue;
-          const html = px.includes("allorigins") ? (await r.json()).contents : await r.text();
-          if (html && html.includes("instant")) {
-            const out = [];
-            new DOMParser().parseFromString(html, "text/html").querySelectorAll(".instant").forEach(el => {
-              const b = el.querySelector("button.small-button"), a = el.querySelector("a.instant-link"), oc = b?.outerHTML || "";
-              const i = oc.indexOf("/media/sounds/"), j = oc.indexOf(".mp3", i);
-              if (i !== -1 && j !== -1) {
-                const u = host + oc.slice(i, j + 4);
-                if (!seen.has(u)) { seen.add(u); out.push({ name: a.textContent.trim(), url: u }); }
-              }
-            });
-            return out;
-          }
-        } catch (e) {}
-      }
-      return [];
-    }
-    async function loadNext40() {
-      if (loading) return; loading = true;
-      const btn = document.getElementById("loadMoreBtn"); btn.disabled = true; btn.textContent = "Loading...";
-      if (query && !seen.size) {
-        const m = starter.filter(s => s.name.toLowerCase().includes(query.toLowerCase()));
-        m.forEach(s => seen.add(s.url)); addBtns(m);
-      }
-      const p1 = randomMode ? Math.floor(Math.random() * 250) + 1 : page++;
-      const p2 = randomMode ? Math.floor(Math.random() * 250) + 1 : page++;
-      const res = (await Promise.all([fetchPage(p1), fetchPage(p2)])).flat();
-      addBtns(randomMode ? res.sort(() => Math.random() - 0.5) : res);
-      document.getElementById("status").textContent = query ? (seen.size ? `Results for "${query}"` : `No sounds found for "${query}"`) : "All Sounds";
-      btn.disabled = false; btn.textContent = "Load More"; btn.style.display = seen.size < 1200 ? "inline-block" : "none";
-      loading = false;
-    }
-    function startSearch() {
-      query = document.getElementById("searchInput").value.trim();
-      if (!query) return showInstant40();
-      page = 1; randomMode = false; seen.clear(); document.getElementById("board").innerHTML = "";
-      document.getElementById("status").textContent = `Searching "${query}"...`; loadNext40();
-    }
-    function stopAll() { audios.forEach(a => { a.pause(); a.currentTime = 0; }); audios = []; document.querySelectorAll(".playing").forEach(b => b.classList.remove("playing")); }
-    renderPopular(); showInstant40();
+    const pal = [["#ef4444","#991b1b"],["#3b82f6","#1e40af"],["#22c55e","#166534"],["#eab308","#854d0e"],["#a855f7","#6b21a8"],["#f97316","#9a3412"],["#06b6d4","#155e75"],["#ec4899","#9d174d"]];
+    const starter = "Vine Boom|vine-boom,Bruh|movie_1,MLG Airhorn|mlg-airhorn,Metal Pipe|metal-pipe-clang,Among Us Role|among-us-role-reveal-sound,Windows XP Error|erro,Taco Bell Bong|taco-bell-bong-sfx,Fart Reverb|fart-with-reverb,SpongeBob Fail|spongebob-fail,Sad Violin|tf_nemesis,GTA Wasted|gta-v-wasted-sound-effect,Anime Wow|anime-wow-sound-effect,Discord Ping|discord-notification,Discord Call|discord-call-sound,Discord Leave|discord-leave,Roblox Oof|roblox-death-sound_1,Minecraft Villager|minecraft-villager-sound-effect,Minecraft Cave|minecraft-cave-sound,Mario Jump|maro-jump-sound-effect_1,Mario Coin|mario-coin-sound,FBI Open Up|fbi-open-up-sfx,Emotional Damage|emotional-damage-meme,What The Dog Doin|what-the-dog-doin,Dun Dun Duuun|dun-dun-duuun,Cricket Chirp|crickets,Ba Dum Tss|ba-dum-tss,Law & Order|law-and-order-dun-dun,Bonk|bonk_7zUFQGJ,Nani|nani_mkDQG32,Siuuu|cr7-siuuu,Goofy Laugh|goofy-ahh-laugh,Huh Cat|huh-cat,Rizz Sound|rizz-sound-effect,Cartoon Slip|cartoon-slip,Cartoon Boing|boing_lmKE6sL,Explosion|explosion-meme_dTCfAHs,Tactical Nuke|tactical-nuke-incoming,No God Please No|no-god-please-no-noooooooooo,John Cena|and-his-name-is-john-cena-1,Rick Roll|rick-roll".split(",").map((x,i)=>{const[n,f]=x.split("|");return{n,u:media+f+".mp3",c:i%8};});
+    let aud=[],pg=1,qry="",rnd=true,busy=false,seen=new Set(),ci=0;
+    function play(s,el,r=1,l=false){const a=new Audio(s.u);a.playbackRate=r;a.loop=l;if(el){el.classList.add("on");a.onended=a.onerror=()=>el.classList.remove("on");}a.play();aud.push(a);const d=JSON.parse(localStorage.getItem("sc_st")||"{}");d[s.u]={n:s.n,u:s.u,c:s.c||0,k:(d[s.u]?.k||0)+1};localStorage.setItem("sc_st",JSON.stringify(d));drawPop();}
+    function openDetail(s){stopAll();main.style.display="none";detail.style.display="block";dTitle.textContent=s.n;spd.value=1;spdVal.textContent="1.0x";lp.checked=false;const[c,sh]=pal[(s.c||0)%8];dPad.style.setProperty("--c",c);dPad.style.setProperty("--s",sh);dPad.onclick=()=>play(s,dPad,+spd.value,lp.checked);dDl.onclick=()=>window.open(s.u,"_blank");play(s,dPad);}
+    function closeDetail(){stopAll();detail.style.display="none";main.style.display="block";}
+    function card(s){const d=document.createElement("div");d.className="card";const[c,sh]=pal[(s.c||0)%8],b=document.createElement("button");b.className="pad";b.style.setProperty("--c",c);b.style.setProperty("--s",sh);b.onclick=()=>play(s,b);const a=document.createElement("a");a.className="lbl";a.textContent=s.n;a.onclick=()=>openDetail(s);d.append(b,a);return d;}
+    function drawPop(){const t=Object.values(JSON.parse(localStorage.getItem("sc_st")||"{}")).sort((a,b)=>b.k-a.k).slice(0,6);popBox.style.display=t.length?"block":"none";popGrid.innerHTML="";t.forEach(s=>popGrid.appendChild(card(s)));}
+    function add(l){l.forEach(s=>grid.appendChild(card(s)));}
+    function loadInstant(){closeDetail();q.value="";qry="";pg=1;rnd=true;seen.clear();grid.innerHTML="";const l=[...starter].sort(()=>Math.random()-0.5);l.forEach(s=>seen.add(s.u));add(l);st.textContent="All Sounds";moreBtn.style.display="inline-block";}
+    async function getPg(p){const t=qry?`${host}/en/search/?name=${encodeURIComponent(qry)}&page=${p}`:`${host}/en/index/us/?page=${p}`;for(const px of["https://allorigins.win"+encodeURIComponent(t),"https://corsproxy.io?"+encodeURIComponent(t)]){try{const r=await fetch(px,{signal:AbortSignal.timeout(4500)});if(!r.ok)continue;const h=px.includes("allorigins")?(await r.json()).contents:await r.text();if(h&&h.includes("instant")){const o=[];new DOMParser().parseFromString(h,"text/html").querySelectorAll(".instant").forEach(e=>{const oc=e.querySelector("button.small-button")?.outerHTML||"",lk=e.querySelector("a.instant-link"),i=oc.indexOf("/media/sounds/"),j=oc.indexOf(".mp3",i);if(i!=-1&&j!=-1&&lk){const u=host+oc.slice(i,j+4);if(!seen.has(u)){seen.add(u);o.push({n:lk.textContent.trim(),u,c:ci++});}}});return o;}}catch(e){}}return[];}
+    async function loadMore(){if(busy)return;busy=true;moreBtn.disabled=true;moreBtn.textContent="Loading...";if(qry&&!seen.size){const m=starter.filter(s=>s.n.toLowerCase().includes(qry.toLowerCase()));m.forEach(s=>seen.add(s.u));add(m);}const r=(await Promise.all([getPg(rnd?Math.floor(Math.random()*250)+1:pg++),getPg(rnd?Math.floor(Math.random()*250)+1:pg++)])).flat();add(rnd?r.sort(()=>Math.random()-0.5):r);st.textContent=qry?(seen.size?`Results for "${qry}"`:`No sounds found`):"All Sounds";moreBtn.disabled=false;moreBtn.textContent="Load More";moreBtn.style.display=seen.size<1200?"inline-block":"none";busy=false;}
+    function doSearch(){closeDetail();qry=q.value.trim();if(!qry)return loadInstant();pg=1;rnd=false;seen.clear();grid.innerHTML="";st.textContent=`Searching "${qry}"...`;loadMore();}
+    function stopAll(){aud.forEach(a=>{a.pause();a.currentTime=0;});aud=[];document.querySelectorAll(".on").forEach(b=>b.classList.remove("on"));}
+    drawPop();loadInstant();
   </script>
 </body>
 </html>
