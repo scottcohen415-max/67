@@ -1,396 +1,335 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scotty.website</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #111318;
-      color: #f4f4f5;
-      margin: 0;
-      padding: 36px 20px 80px;
-      text-align: center;
-    }
-    .container {
-      max-width: 1060px;
-      margin: 0 auto;
-    }
-    h1 {
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin: 0 0 24px;
-      color: #ffffff;
-    }
-    .search-row {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 32px;
-    }
-    input[type="text"] {
-      width: 100%;
-      max-width: 340px;
-      padding: 12px 16px;
-      font-size: 15px;
-      border-radius: 10px;
-      border: 1px solid #272a34;
-      background-color: #1b1e26;
-      color: #ffffff;
-      outline: none;
-    }
-    input[type="text"]:focus {
-      border-color: #3b82f6;
-    }
-    button.ctrl {
-      padding: 12px 18px;
-      font-size: 14px;
-      font-weight: 600;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      color: #ffffff;
-      transition: opacity 0.15s, transform 0.1s;
-    }
-    button.ctrl:hover { opacity: 0.9; }
-    button.ctrl:active { transform: scale(0.97); }
-    button.ctrl:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-search { background-color: #3b82f6; }
-    .btn-random { background-color: #272a34; border: 1px solid #383c4a; }
-    .btn-stop { background-color: #ef4444; }
-    .btn-more {
-      background-color: #272a34;
-      border: 1px solid #383c4a;
-      padding: 14px 32px;
-      margin-top: 12px;
-      font-size: 15px;
-    }
+scotty tuff bro twust
 
-    .section-title {
-      text-align: left;
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #9ca3af;
-      margin: 0 0 14px;
-    }
-    .board {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .sound-btn {
-      background-color: #1b1e26;
-      color: #f4f4f5;
-      border: 1px solid #2a2e39;
-      border-radius: 12px;
-      padding: 20px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.35;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 84px;
-      transition: background-color 0.15s, border-color 0.15s, transform 0.08s;
-      word-break: break-word;
-    }
-    .sound-btn:hover {
-      background-color: #242834;
-      border-color: #3b82f6;
-    }
-    .sound-btn:active, .sound-btn.playing {
-      background-color: #3b82f6;
-      border-color: #3b82f6;
-      color: #ffffff;
-      transform: scale(0.97);
-    }
-  </style>
-</head>
-<body>
+* { box-sizing: border-box; }
+body {
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+background-color: #111318;
+color: #f4f4f5;
+margin: 0;
+padding: 36px 20px 80px;
+text-align: center;
+}
+.container { max-width: 1060px; margin: 0 auto; }
+h1 {
+font-size: 30px;
+font-weight: 800;
+letter-spacing: -0.5px;
+margin: 0 0 24px;
+color: #ffffff;
+}
+.search-row {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 10px;
+margin-bottom: 32px;
+}
+input[type="text"] {
+width: 100%;
+max-width: 340px;
+padding: 12px 16px;
+font-size: 15px;
+border-radius: 10px;
+border: 1px solid #272a34;
+background-color: #1b1e26;
+color: #ffffff;
+outline: none;
+}
+input[type="text"]:focus { border-color: #3b82f6; }
+button.ctrl {
+padding: 12px 18px;
+font-size: 14px;
+font-weight: 600;
+border: none;
+border-radius: 10px;
+cursor: pointer;
+color: #ffffff;
+transition: opacity 0.15s, transform 0.1s;
+}
+button.ctrl:hover { opacity: 0.9; }
+button.ctrl:active { transform: scale(0.97); }
+button.ctrl:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-search { background-color: #3b82f6; }
+.btn-random { background-color: #272a34; border: 1px solid #383c4a; }
+.btn-stop { background-color: #ef4444; }
+.btn-more {
+background-color: #272a34;
+border: 1px solid #383c4a;
+padding: 14px 32px;
+margin-top: 12px;
+font-size: 15px;
+}
+.section-title {
+text-align: left;
+font-size: 13px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+color: #9ca3af;
+margin: 0 0 14px;
+}
+.board {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+gap: 12px;
+margin-bottom: 24px;
+}
+.sound-btn {
+background-color: #1b1e26;
+color: #f4f4f5;
+border: 1px solid #2a2e39;
+border-radius: 12px;
+padding: 20px 14px;
+font-size: 14px;
+font-weight: 600;
+line-height: 1.35;
+cursor: pointer;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+min-height: 84px;
+transition: background-color 0.15s, border-color 0.15s, transform 0.08s;
+word-break: break-word;
+}
+.sound-btn:hover {
+background-color: #242834;
+border-color: #3b82f6;
+}
+.sound-btn:active, .sound-btn.playing {
+background-color: #3b82f6;
+border-color: #3b82f6;
+color: #ffffff;
+transform: scale(0.97);
+}
 
-  <div class="container">
-    <h1>scotty.website</h1>
 
-    <div class="search-row">
-      <input type="text" id="searchInput" placeholder="Search 1,200+ sounds..." onkeydown="if(event.key==='Enter') startSearch()" />
-      <button class="ctrl btn-search" onclick="startSearch()">Search</button>
-      <button class="ctrl btn-random" onclick="loadRandom()">Random</button>
-      <button class="ctrl btn-stop" onclick="stopAll()">Stop All</button>
-    </div>
 
-    <div id="popularSection" style="display: none;">
-      <div class="section-title">Most Used</div>
-      <div class="board" id="popularBoard"></div>
-    </div>
 
-    <div class="section-title" id="status">All Sounds</div>
-    <div class="board" id="board"></div>
+scotty.website
+Search
+Random
+Stop All
+Most Used
 
-    <button class="ctrl btn-more" id="loadMoreBtn" onclick="loadNext40()">Load More</button>
-  </div>
-
-  <script>
-    const siteHost = "https://www." + "myinstants.com";
-    const mediaBase = siteHost + "/media/sounds/";
-    const BATCH_SIZE = 40;
-
-    let activeAudios = [];
-    let currentPage = 1;
-    let currentQuery = "";
-    let isRandomMode = false;
-    let isLoading = false;
-    let soundQueue = [];
-    let seenUrls = new Set();
-
-    const starterSounds = [
-      { name: "Vine Boom", url: mediaBase + "vine-boom.mp3" },
-      { name: "Bruh", url: mediaBase + "movie_1.mp3" },
-      { name: "MLG Airhorn", url: mediaBase + "mlg-airhorn.mp3" },
-      { name: "Metal Pipe", url: mediaBase + "metal-pipe-clang.mp3" },
-      { name: "Among Us Role", url: mediaBase + "among-us-role-reveal-sound.mp3" },
-      { name: "Windows XP Error", url: mediaBase + "erro.mp3" },
-      { name: "Taco Bell Bong", url: mediaBase + "taco-bell-bong-sfx.mp3" },
-      { name: "Fart Reverb", url: mediaBase + "fart-with-reverb.mp3" },
-      { name: "SpongeBob Fail", url: mediaBase + "spongebob-fail.mp3" },
-      { name: "Sad Violin", url: mediaBase + "tf_nemesis.mp3" },
-      { name: "GTA Wasted", url: mediaBase + "gta-v-wasted-sound-effect.mp3" },
-      { name: "Anime Wow", url: mediaBase + "anime-wow-sound-effect.mp3" },
-      { name: "Discord Ping", url: mediaBase + "discord-notification.mp3" },
-      { name: "Discord Call", url: mediaBase + "discord-call-sound.mp3" },
-      { name: "Discord Leave", url: mediaBase + "discord-leave.mp3" },
-      { name: "Roblox Oof", url: mediaBase + "roblox-death-sound_1.mp3" },
-      { name: "Minecraft Villager", url: mediaBase + "minecraft-villager-sound-effect.mp3" },
-      { name: "Minecraft Cave", url: mediaBase + "minecraft-cave-sound.mp3" },
-      { name: "Mario Jump", url: mediaBase + "maro-jump-sound-effect_1.mp3" },
-      { name: "Mario Coin", url: mediaBase + "mario-coin-sound.mp3" },
-      { name: "FBI Open Up", url: mediaBase + "fbi-open-up-sfx.mp3" },
-      { name: "Emotional Damage", url: mediaBase + "emotional-damage-meme.mp3" },
-      { name: "What The Dog Doin", url: mediaBase + "what-the-dog-doin.mp3" },
-      { name: "Dun Dun Duuun", url: mediaBase + "dun-dun-duuun.mp3" },
-      { name: "Cricket Chirp", url: mediaBase + "crickets.mp3" },
-      { name: "Ba Dum Tss", url: mediaBase + "ba-dum-tss.mp3" },
-      { name: "Law & Order", url: mediaBase + "law-and-order-dun-dun.mp3" },
-      { name: "Bonk", url: mediaBase + "bonk_7zUFQGJ.mp3" },
-      { name: "Nani", url: mediaBase + "nani_mkDQG32.mp3" },
-      { name: "Siuuu", url: mediaBase + "cr7-siuuu.mp3" },
-      { name: "Goofy Laugh", url: mediaBase + "goofy-ahh-laugh.mp3" },
-      { name: "Huh Cat", url: mediaBase + "huh-cat.mp3" },
-      { name: "Rizz Sound", url: mediaBase + "rizz-sound-effect.mp3" },
-      { name: "Cartoon Slip", url: mediaBase + "cartoon-slip.mp3" },
-      { name: "Cartoon Boing", url: mediaBase + "boing_lmKE6sL.mp3" },
-      { name: "Explosion", url: mediaBase + "explosion-meme_dTCfAHs.mp3" },
-      { name: "Tactical Nuke", url: mediaBase + "tactical-nuke-incoming.mp3" },
-      { name: "No God Please No", url: mediaBase + "no-god-please-no-noooooooooo.mp3" },
-      { name: "John Cena", url: mediaBase + "and-his-name-is-john-cena-1.mp3" },
-      { name: "Rick Roll", url: mediaBase + "rick-roll.mp3" }
-    ];
-
-    function getPlayStats() {
-      return JSON.parse(localStorage.getItem("scotty_sound_stats") || "{}");
-    }
-
-    function recordPlay(sound) {
-      const stats = getPlayStats();
-      if (!stats[sound.url]) {
-        stats[sound.url] = { name: sound.name, url: sound.url, count: 0 };
-      }
-      stats[sound.url].count += 1;
-      localStorage.setItem("scotty_sound_stats", JSON.stringify(stats));
-      renderPopular();
-    }
-
-    function playSound(sound, btnEl) {
-      const audio = new Audio(sound.url);
-      if (btnEl) {
-        btnEl.classList.add("playing");
-        audio.onended = () => btnEl.classList.remove("playing");
-        audio.onerror = () => btnEl.classList.remove("playing");
-      }
-      audio.play();
-      activeAudios.push(audio);
-      recordPlay(sound);
-    }
-
-    function renderPopular() {
-      const stats = Object.values(getPlayStats());
-      const section = document.getElementById("popularSection");
-      const popularBoard = document.getElementById("popularBoard");
-
-      if (stats.length === 0) {
-        section.style.display = "none";
-        return;
-      }
-
-      stats.sort((a, b) => b.count - a.count);
-      const topSounds = stats.slice(0, 6);
-
-      section.style.display = "block";
-      popularBoard.innerHTML = "";
-
-      topSounds.forEach((sound) => {
-        const btn = document.createElement("button");
-        btn.className = "sound-btn";
-        btn.textContent = sound.name;
-        btn.onclick = () => playSound(sound, btn);
-        popularBoard.appendChild(btn);
-      });
-    }
-
-    function appendButtons(list) {
-      const board = document.getElementById("board");
-      list.forEach((sound) => {
-        const btn = document.createElement("button");
-        btn.className = "sound-btn";
-        btn.textContent = sound.name;
-        btn.onclick = () => playSound(sound, btn);
-        board.appendChild(btn);
-      });
-    }
-
-    async function fetchRemotePage(pageNum) {
-      const targetUrl = currentQuery
-        ? `${siteHost}/en/search/?name=${encodeURIComponent(currentQuery)}&page=${pageNum}`
-        : `${siteHost}/en/index/us/?page=${pageNum}`;
-
-      const proxies = [
-        "https://api.allorigins.win/get?url=" + encodeURIComponent(targetUrl),
-        "https://corsproxy.io/?" + encodeURIComponent(targetUrl),
-        "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(targetUrl)
-      ];
-
-      let html = "";
-      for (const proxy of proxies) {
-        try {
-          const res = await fetch(proxy);
-          if (!res.ok) continue;
-          if (proxy.includes("allorigins")) {
-            const json = await res.json();
-            html = json.contents || "";
-          } else {
-            html = await res.text();
-          }
-          if (html.includes("instant")) break;
-        } catch (e) {}
-      }
-
-      const fetched = [];
-      if (!html) return fetched;
-
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(html, "text/html");
-      const instants = doc.querySelectorAll(".instant");
-
-      instants.forEach((el) => {
-        const btnEl = el.querySelector("button.small-button");
-        const linkEl = el.querySelector("a.instant-link");
-        if (!btnEl || !linkEl) return;
-
-        const onclickAttr = btnEl.getAttribute("onclick") || "";
-        const match = onclickAttr.match(/play\('([^']+\.mp3)'/);
-        if (match) {
-          const mp3Url = match[1].startsWith("http")
-            ? match[1]
-            : siteHost + match[1];
-          if (!seenUrls.has(mp3Url)) {
-            seenUrls.add(mp3Url);
-            fetched.push({ name: linkEl.textContent.trim(), url: mp3Url });
-          }
-        }
-      });
-
-      return fetched;
-    }
-
-    async function loadNext40() {
-      if (isLoading) return;
-      isLoading = true;
-
-      const moreBtn = document.getElementById("loadMoreBtn");
-      const status = document.getElementById("status");
-      moreBtn.disabled = true;
-      moreBtn.textContent = "Loading...";
-
-      let attempts = 0;
-      while (soundQueue.length < BATCH_SIZE && attempts < 3 && seenUrls.size < 1200) {
-        const p1 = isRandomMode ? Math.floor(Math.random() * 250) + 1 : currentPage++;
-        const p2 = isRandomMode ? Math.floor(Math.random() * 250) + 1 : currentPage++;
-        const results = await Promise.all([fetchRemotePage(p1), fetchRemotePage(p2)]);
-        let combined = results.flat();
-        if (isRandomMode) {
-          combined = combined.sort(() => Math.random() - 0.5);
-        }
-        soundQueue.push(...combined);
-        attempts++;
-      }
-
-      if (soundQueue.length === 0 && seenUrls.size === 0) {
-        const matches = starterSounds.filter((s) =>
-          !currentQuery ? true : s.name.toLowerCase().includes(currentQuery.toLowerCase())
-        );
-        matches.forEach((s) => {
-          if (!seenUrls.has(s.url)) {
-            seenUrls.add(s.url);
-            soundQueue.push(s);
-          }
-        });
-      }
-
-      const batch = soundQueue.splice(0, BATCH_SIZE);
-      appendButtons(batch);
-
-      status.textContent = currentQuery
-        ? `Results for "${currentQuery}"`
-        : isRandomMode
-        ? "Random Sounds"
-        : "All Sounds";
-
-      moreBtn.disabled = false;
-      moreBtn.textContent = "Load More";
-      moreBtn.style.display = seenUrls.size < 1200 ? "inline-block" : "none";
-      isLoading = false;
-    }
-
-    function startSearch() {
-      currentQuery = document.getElementById("searchInput").value.trim();
-      currentPage = 1;
-      isRandomMode = false;
-      soundQueue = [];
-      seenUrls.clear();
-      document.getElementById("board").innerHTML = "";
-      loadNext40();
-    }
-
-    function loadRandom() {
-      document.getElementById("searchInput").value = "";
-      currentQuery = "";
-      currentPage = 1;
-      isRandomMode = true;
-      soundQueue = [];
-      seenUrls.clear();
-      document.getElementById("board").innerHTML = "";
-      loadNext40();
-    }
-
-    function stopAll() {
-      activeAudios.forEach((a) => {
-        a.pause();
-        a.currentTime = 0;
-      });
-      activeAudios = [];
-      document.querySelectorAll(".sound-btn.playing").forEach((b) => b.classList.remove("playing"));
-    }
-
-    renderPopular();
-    loadRandom();
-  </script>
-</body>
-</html>
+All Sounds
+Load More
+const siteHost = "https://www." + "myinstants.com";
+const mediaBase = siteHost + "/media/sounds/";
+const BATCH_SIZE = 40;
+let activeAudios = [];
+let currentPage = 1;
+let currentQuery = "";
+let isRandomMode = true;
+let isLoading = false;
+let soundQueue = [];
+let seenUrls = new Set();
+const starterSounds = [
+{ name: "Vine Boom", url: mediaBase + "vine-boom.mp3" },
+{ name: "Bruh", url: mediaBase + "movie_1.mp3" },
+{ name: "MLG Airhorn", url: mediaBase + "mlg-airhorn.mp3" },
+{ name: "Metal Pipe", url: mediaBase + "metal-pipe-clang.mp3" },
+{ name: "Among Us Role", url: mediaBase + "among-us-role-reveal-sound.mp3" },
+{ name: "Windows XP Error", url: mediaBase + "erro.mp3" },
+{ name: "Taco Bell Bong", url: mediaBase + "taco-bell-bong-sfx.mp3" },
+{ name: "Fart Reverb", url: mediaBase + "fart-with-reverb.mp3" },
+{ name: "SpongeBob Fail", url: mediaBase + "spongebob-fail.mp3" },
+{ name: "Sad Violin", url: mediaBase + "tf_nemesis.mp3" },
+{ name: "GTA Wasted", url: mediaBase + "gta-v-wasted-sound-effect.mp3" },
+{ name: "Anime Wow", url: mediaBase + "anime-wow-sound-effect.mp3" },
+{ name: "Discord Ping", url: mediaBase + "discord-notification.mp3" },
+{ name: "Discord Call", url: mediaBase + "discord-call-sound.mp3" },
+{ name: "Discord Leave", url: mediaBase + "discord-leave.mp3" },
+{ name: "Roblox Oof", url: mediaBase + "roblox-death-sound_1.mp3" },
+{ name: "Minecraft Villager", url: mediaBase + "minecraft-villager-sound-effect.mp3" },
+{ name: "Minecraft Cave", url: mediaBase + "minecraft-cave-sound.mp3" },
+{ name: "Mario Jump", url: mediaBase + "maro-jump-sound-effect_1.mp3" },
+{ name: "Mario Coin", url: mediaBase + "mario-coin-sound.mp3" },
+{ name: "FBI Open Up", url: mediaBase + "fbi-open-up-sfx.mp3" },
+{ name: "Emotional Damage", url: mediaBase + "emotional-damage-meme.mp3" },
+{ name: "What The Dog Doin", url: mediaBase + "what-the-dog-doin.mp3" },
+{ name: "Dun Dun Duuun", url: mediaBase + "dun-dun-duuun.mp3" },
+{ name: "Cricket Chirp", url: mediaBase + "crickets.mp3" },
+{ name: "Ba Dum Tss", url: mediaBase + "ba-dum-tss.mp3" },
+{ name: "Law & Order", url: mediaBase + "law-and-order-dun-dun.mp3" },
+{ name: "Bonk", url: mediaBase + "bonk_7zUFQGJ.mp3" },
+{ name: "Nani", url: mediaBase + "nani_mkDQG32.mp3" },
+{ name: "Siuuu", url: mediaBase + "cr7-siuuu.mp3" },
+{ name: "Goofy Laugh", url: mediaBase + "goofy-ahh-laugh.mp3" },
+{ name: "Huh Cat", url: mediaBase + "huh-cat.mp3" },
+{ name: "Rizz Sound", url: mediaBase + "rizz-sound-effect.mp3" },
+{ name: "Cartoon Slip", url: mediaBase + "cartoon-slip.mp3" },
+{ name: "Cartoon Boing", url: mediaBase + "boing_lmKE6sL.mp3" },
+{ name: "Explosion", url: mediaBase + "explosion-meme_dTCfAHs.mp3" },
+{ name: "Tactical Nuke", url: mediaBase + "tactical-nuke-incoming.mp3" },
+{ name: "No God Please No", url: mediaBase + "no-god-please-no-noooooooooo.mp3" },
+{ name: "John Cena", url: mediaBase + "and-his-name-is-john-cena-1.mp3" },
+{ name: "Rick Roll", url: mediaBase + "rick-roll.mp3" }
+];
+function getPlayStats() {
+return JSON.parse(localStorage.getItem("scotty_sound_stats") || "{}");
+}
+function recordPlay(sound) {
+const stats = getPlayStats();
+if (!stats[sound.url]) {
+stats[sound.url] = { name: sound.name, url: sound.url, count: 0 };
+}
+stats[sound.url].count += 1;
+localStorage.setItem("scotty_sound_stats", JSON.stringify(stats));
+renderPopular();
+}
+function playSound(sound, btnEl) {
+const audio = new Audio(sound.url);
+if (btnEl) {
+btnEl.classList.add("playing");
+audio.onended = () => btnEl.classList.remove("playing");
+audio.onerror = () => btnEl.classList.remove("playing");
+}
+audio.play();
+activeAudios.push(audio);
+recordPlay(sound);
+}
+function renderPopular() {
+const stats = Object.values(getPlayStats());
+const section = document.getElementById("popularSection");
+const popularBoard = document.getElementById("popularBoard");
+if (stats.length === 0) {
+section.style.display = "none";
+return;
+}
+stats.sort((a, b) => b.count - a.count);
+section.style.display = "block";
+popularBoard.innerHTML = "";
+stats.slice(0, 6).forEach((sound) => {
+const btn = document.createElement("button");
+btn.className = "sound-btn";
+btn.textContent = sound.name;
+btn.onclick = () => playSound(sound, btn);
+popularBoard.appendChild(btn);
+});
+}
+function appendButtons(list) {
+const board = document.getElementById("board");
+list.forEach((sound) => {
+const btn = document.createElement("button");
+btn.className = "sound-btn";
+btn.textContent = sound.name;
+btn.onclick = () => playSound(sound, btn);
+board.appendChild(btn);
+});
+}
+function showInstant40() {
+document.getElementById("searchInput").value = "";
+currentQuery = "";
+currentPage = 1;
+isRandomMode = true;
+soundQueue = [];
+seenUrls.clear();
+document.getElementById("board").innerHTML = "";
+const shuffled = [...starterSounds].sort(() => Math.random() - 0.5);
+shuffled.forEach((s) => seenUrls.add(s.url));
+appendButtons(shuffled);
+document.getElementById("status").textContent = "All Sounds";
+const moreBtn = document.getElementById("loadMoreBtn");
+moreBtn.style.display = "inline-block";
+moreBtn.disabled = false;
+moreBtn.textContent = "Load More";
+}
+async function fetchRemotePage(pageNum) {
+const targetUrl = currentQuery
+? siteHost + "/en/search/?name=" + encodeURIComponent(currentQuery) + "&page=" + pageNum
+: siteHost + "/en/index/us/?page=" + pageNum;
+const proxies = [
+"allorigins.win" + encodeURIComponent(targetUrl),
+"corsproxy.io?" + encodeURIComponent(targetUrl),
+"codetabs.com" + encodeURIComponent(targetUrl)
+];
+let html = "";
+for (const proxy of proxies) {
+try {
+const controller = new AbortController();
+const timer = setTimeout(() => controller.abort(), 4000);
+const res = await fetch(proxy, { signal: controller.signal });
+clearTimeout(timer);
+if (!res.ok) continue;
+html = proxy.includes("allorigins") ? (await res.json()).contents || "" : await res.text();
+if (html.includes("instant")) break;
+} catch (e) {}
+}
+const fetched = [];
+if (!html) return fetched;
+const doc = new DOMParser().parseFromString(html, "text/html");
+doc.querySelectorAll(".instant").forEach((el) => {
+const btnEl = el.querySelector("button.small-button");
+const linkEl = el.querySelector("a.instant-link");
+if (!btnEl || !linkEl) return;
+const match = (btnEl.getAttribute("onclick") || "").match(/play('([^']+.mp3)'/);
+if (match) {
+const mp3Url = match[1].startsWith("http") ? match[1] : siteHost + match[1];
+if (!seenUrls.has(mp3Url)) {
+seenUrls.add(mp3Url);
+fetched.push({ name: linkEl.textContent.trim(), url: mp3Url });
+}
+}
+});
+return fetched;
+}
+async function loadNext40() {
+if (isLoading) return;
+isLoading = true;
+const moreBtn = document.getElementById("loadMoreBtn");
+const status = document.getElementById("status");
+moreBtn.disabled = true;
+moreBtn.textContent = "Loading...";
+if (currentQuery && seenUrls.size === 0) {
+const quickMatches = starterSounds.filter((s) =>
+s.name.toLowerCase().includes(currentQuery.toLowerCase())
+);
+quickMatches.forEach((s) => seenUrls.add(s.url));
+if (quickMatches.length > 0) {
+appendButtons(quickMatches);
+status.textContent = 'Results for "' + currentQuery + '"';
+}
+}
+const p1 = isRandomMode ? Math.floor(Math.random() * 250) + 1 : currentPage++;
+const p2 = isRandomMode ? Math.floor(Math.random() * 250) + 1 : currentPage++;
+const results = await Promise.all([fetchRemotePage(p1), fetchRemotePage(p2)]);
+let combined = results.flat();
+if (isRandomMode) combined = combined.sort(() => Math.random() - 0.5);
+soundQueue.push(...combined);
+const batch = soundQueue.splice(0, BATCH_SIZE);
+if (batch.length > 0) {
+appendButtons(batch);
+}
+status.textContent = currentQuery
+? (seenUrls.size > 0 ? 'Results for "' + currentQuery + '"' : 'No sounds found for "' + currentQuery + '"')
+: "All Sounds";
+moreBtn.disabled = false;
+moreBtn.textContent = "Load More";
+moreBtn.style.display = seenUrls.size < 1200 ? "inline-block" : "none";
+isLoading = false;
+}
+function startSearch() {
+currentQuery = document.getElementById("searchInput").value.trim();
+if (!currentQuery) {
+showInstant40();
+return;
+}
+currentPage = 1;
+isRandomMode = false;
+soundQueue = [];
+seenUrls.clear();
+document.getElementById("board").innerHTML = "";
+document.getElementById("status").textContent = 'Searching "' + currentQuery + '"...';
+loadNext40();
+}
+function stopAll() {
+activeAudios.forEach((a) => {
+a.pause();
+a.currentTime = 0;
+});
+activeAudios = [];
+document.querySelectorAll(".sound-btn.playing").forEach((b) => b.classList.remove("playing"));
+}
+renderPopular();
+showInstant40();
