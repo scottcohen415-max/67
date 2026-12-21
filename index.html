@@ -76,7 +76,11 @@
     }
     async function fetchPage(p) {
       const url = query ? `${host}/en/search/?name=${encodeURIComponent(query)}&page=${p}` : `${host}/en/index/us/?page=${p}`;
-      for (const px of [`https://allorigins.win{encodeURIComponent(url)}`, `https://corsproxy.io{encodeURIComponent(url)}`]) {
+      const proxies = [
+        "https://allorigins.win" + encodeURIComponent(url),
+        "https://corsproxy.io?" + encodeURIComponent(url)
+      ];
+      for (const px of proxies) {
         try {
           const r = await fetch(px, { signal: AbortSignal.timeout(4000) });
           if (!r.ok) continue;
